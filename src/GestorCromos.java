@@ -8,7 +8,7 @@ public class GestorCromos implements Serializable {
     private List<cromo> listaCromos;
 
     public GestorCromos() {
-        this.listaCromos = ArrayList<cromo>();
+        this.listaCromos = new ArrayList<cromo>();
     }
 
     public boolean adicionarCromo(cromo c) {
@@ -36,7 +36,7 @@ public class GestorCromos implements Serializable {
         }
         return cr;
     }
-    
+
     // Pesquisar cromos por localização
     public List<cromo> pesquisarPorLocalizacao(String localizacao) {
         List<cromo> cr = new ArrayList<>();
