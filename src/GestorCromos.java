@@ -140,4 +140,12 @@ public class GestorCromos implements Serializable {
         // Devolve null quando não encontra o cromo
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "GestorCromos{" +
+                "listaCromos=" + listaCromos +
+                ", listaEmprestimos=" + listaEmprestimos +
+                '}';
+    }
 }
