@@ -1,12 +1,13 @@
-/*
- * Trabalho Prático de POO - 2026/2027 - Grupo G05
- * Tema: T06 - Os meus cromos
- * Elementos do grupo:
- * 1. Duarte Lima - 56003
- * 2. Fernando Oliveira - 56568
- * 3. Matheus Cipriano - N
- * 4. Simão Santos - N
- */
+        /*
+         * Trabalho Prático de POO - 2026/2027 - Grupo G05
+         * Tema: T06 - Os meus cromos
+         * Elementos do grupo:
+         * 1. Duarte Lima - 56003
+         * 2. Fernando Oliveira - 56568
+         * 3. Matheus Cipriano - 56630
+         * 4. Simão Santos - 56983
+
+*/
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
