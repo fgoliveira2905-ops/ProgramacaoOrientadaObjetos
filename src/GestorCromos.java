@@ -141,6 +141,18 @@ public class GestorCromos implements Serializable {
         return null;
     }
 
+    //Remover um cromo de uma lista recebendo o numero do cromo
+    //devolve true se o cromo existe e ja foi removido da lista
+    // devolve false se o cromo não esta na lista, ou esta emprestado ou desaparecido
+    public boolean removerCromo(int numero) {
+        cromo c = procurarPorNumero(numero);
+        if (c == null || c.isEmprestado() || c.isDesaparecido()) { //o cromo não existe
+            return false;
+        }
+        listaCromos.remove(c);
+        return true;
+    }
+
     @Override
     public String toString() {
         return "GestorCromos{" +
