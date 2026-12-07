@@ -4,11 +4,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="640.0" prefWidth="1040.0" style="-fx-background-color: #090D16; -fx-font-family: 'Segoe UI', sans-serif;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="PrincipalController">
+<BorderPane prefHeight="740.0" prefWidth="1120.0" style="-fx-background-color: #090D16; -fx-font-family: 'Segoe UI', sans-serif;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="PrincipalController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="18.0" left="26.0" right="26.0" top="18.0" />
+            <Insets bottom="16.0" left="26.0" right="26.0" top="16.0" />
          </padding>
          <children>
             <Label alignment="CENTER" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: linear-gradient(to bottom right, #6366F1, #8B5CF6); -fx-text-fill: #FFFFFF; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 10;" text="✦" />
@@ -19,38 +19,51 @@
                </children>
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
-            <Label style="-fx-background-color: #161F33; -fx-text-fill: #94A3B8; -fx-border-color: #26334D; -fx-border-radius: 20; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 6 14 6 14;" text="COLEÇÃO DIGITAL" />
+            <Label fx:id="lblEstatisticas" style="-fx-background-color: #161F33; -fx-text-fill: #CBD5E1; -fx-border-color: #26334D; -fx-border-radius: 20; -fx-background-radius: 20; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 7 16 7 16;" text="Total: 0  •  Disponíveis: 0  •  Emprestados: 0  •  Desaparecidos: 0" />
          </children>
       </HBox>
    </top>
    <left>
-      <VBox prefWidth="225.0" spacing="10.0" style="-fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+      <VBox prefWidth="235.0" spacing="6.0" style="-fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="22.0" left="18.0" right="18.0" top="22.0" />
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
          </padding>
          <children>
             <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569;" text="COLEÇÃO" />
-            <Button maxWidth="1.7976931348623157E308" onAction="#onAdicionarCromo" style="-fx-background-color: linear-gradient(to right, #6366F1, #7C3AED); -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10; -fx-padding: 12 16 12 16; -fx-cursor: hand;" text="＋  Adicionar Cromo" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#onAdicionarCromo" style="-fx-background-color: linear-gradient(to right, #6366F1, #7C3AED); -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10; -fx-padding: 10 14 10 14; -fx-cursor: hand;" text="＋  Adicionar Cromo" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEditarNome" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="✎   Editar Nome" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEditarCategoria" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="🏷   Editar Categoria" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEditarLocalizacao" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="📍   Editar Localização" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEditarConservacao" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="🛡   Editar Conservação" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onRemoverCromo" style="-fx-background-color: #1F1622; -fx-text-fill: #F9A8D4; -fx-border-color: #3F233C; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="🗑   Remover Cromo" />
             <Separator style="-fx-opacity: 0.15;">
                <VBox.margin>
-                  <Insets bottom="4.0" top="6.0" />
+                  <Insets bottom="2.0" top="3.0" />
                </VBox.margin>
             </Separator>
-            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569;" text="MOVIMENTOS" />
-            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEmprestarCromo" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 10; -fx-padding: 11 14 11 14; -fx-cursor: hand;" text="⇄   Emprestar Cromo" />
-            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onDevolverCromo" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 10; -fx-padding: 11 14 11 14; -fx-cursor: hand;" text="↩   Registar Devolução" />
+            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569;" text="EMPRÉSTIMOS" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onEmprestarCromo" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="⇄   Emprestar Cromo" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onDevolverCromo" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="↩   Registar Devolução" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onVerEmprestimos" style="-fx-background-color: #1E293B; -fx-text-fill: #93C5FD; -fx-border-color: #334155; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="📋   Ver Emprestados" />
             <Region VBox.vgrow="ALWAYS" />
-            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569;" text="ESTADO" />
-            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onMarcarDesaparecido" style="-fx-background-color: #2A131A; -fx-text-fill: #FCA5A5; -fx-border-color: #57232E; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 10; -fx-padding: 11 14 11 14; -fx-cursor: hand;" text="⚠   Marcar Desaparecido" />
+            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569;" text="SISTEMA" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onMarcarDesaparecido" style="-fx-background-color: #2A131A; -fx-text-fill: #FCA5A5; -fx-border-color: #57232E; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="⚠   Marcar Desaparecido" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onGuardar" style="-fx-background-color: #132A24; -fx-text-fill: #6EE7B7; -fx-border-color: #1F4D3F; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="💾   Guardar Dados" />
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" onAction="#onSair" style="-fx-background-color: #1E293B; -fx-text-fill: #CBD5E1; -fx-border-color: #334155; -fx-border-radius: 10; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-padding: 7 14 7 14; -fx-cursor: hand;" text="🚪   Sair" />
          </children>
       </VBox>
    </left>
    <center>
-      <VBox style="-fx-background-color: #090D16;" BorderPane.alignment="CENTER">
+      <VBox spacing="14.0" style="-fx-background-color: #090D16;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            <Insets bottom="20.0" left="20.0" right="20.0" top="18.0" />
          </padding>
          <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <TextField fx:id="campoPesquisa" promptText="🔍  Pesquisar por número, nome, categoria ou localização..." style="-fx-background-color: #0D1320; -fx-text-fill: #F8FAFC; -fx-prompt-text-fill: #64748B; -fx-border-color: #1E293B; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10 14 10 14; -fx-font-size: 12.5px;" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
             <VBox style="-fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-border-radius: 12; -fx-background-radius: 12;" VBox.vgrow="ALWAYS">
                <padding>
                   <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
@@ -61,20 +74,20 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                      <columns>
-                        <TableColumn fx:id="colNumero" maxWidth="75.0" minWidth="55.0" prefWidth="65.0" text="Nº" />
-                        <TableColumn fx:id="colNome" prefWidth="180.0" text="Nome" />
-                        <TableColumn fx:id="colCategoria" prefWidth="125.0" text="Categoria" />
-                        <TableColumn fx:id="colLocalizacao" prefWidth="125.0" text="Localização" />
-                        <TableColumn fx:id="colData" prefWidth="110.0" text="Aquisição" />
-                        <TableColumn fx:id="colConservacao" prefWidth="115.0" text="Conservação" />
-                        <TableColumn fx:id="colSituacao" prefWidth="120.0" text="Situação" />
+                        <TableColumn fx:id="colNumero" maxWidth="70.0" minWidth="50.0" prefWidth="60.0" text="Nº" />
+                        <TableColumn fx:id="colNome" prefWidth="160.0" text="Nome" />
+                        <TableColumn fx:id="colCategoria" prefWidth="115.0" text="Categoria" />
+                        <TableColumn fx:id="colLocalizacao" prefWidth="120.0" text="Localização" />
+                        <TableColumn fx:id="colData" prefWidth="105.0" text="Aquisição" />
+                        <TableColumn fx:id="colConservacao" prefWidth="110.0" text="Conservação" />
+                        <TableColumn fx:id="colSituacao" prefWidth="220.0" text="Situação" />
                      </columns>
                      <placeholder>
                         <VBox alignment="CENTER" spacing="6.0">
                            <children>
                               <Label style="-fx-font-size: 24px; -fx-text-fill: #334155;" text="✦" />
-                              <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 13.5px; -fx-font-weight: bold;" text="A tua coleção está vazia" />
-                              <Label style="-fx-text-fill: #64748B; -fx-font-size: 12px;" text="Clica em '＋ Adicionar Cromo' na barra lateral para registar o primeiro." />
+                              <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 13.5px; -fx-font-weight: bold;" text="Nenhum cromo encontrado" />
+                              <Label style="-fx-text-fill: #64748B; -fx-font-size: 12px;" text="Adiciona um cromo à esquerda ou limpa o filtro de pesquisa." />
                            </children>
                         </VBox>
                      </placeholder>
