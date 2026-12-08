@@ -1,2 +1,5 @@
+<<<<<<< HEAD
 C	67	Fernando	porto	2222	2026-12-07	usado	true
 C	28	Duarte	portuguesa	26/27	2026-12-08	novo	false
+=======
+>>>>>>> 69c4ae1f99bbafb689420c4adf79d5cd11decae3

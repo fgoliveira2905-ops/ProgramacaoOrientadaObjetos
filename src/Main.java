@@ -4,8 +4,8 @@
  * Elementos do grupo:
  * 1. Duarte Lima - 56003
  * 2. Fernando Oliveira - 56568
- * 3. Matheus Cipriano - N
- * 4. Simão Santos - N
+ * 3. Matheus Cipriano - 56630
+ * 4. Simão Santos - 56983
  */
 
 import javafx.application.Application;
