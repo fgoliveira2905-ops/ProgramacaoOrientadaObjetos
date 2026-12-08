@@ -7,7 +7,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class PrincipalController {
 
@@ -24,6 +29,7 @@ public class PrincipalController {
     @FXML private Label lblEstatisticas;
 
     private GestorCromos gestor = Persistencia.carregar();
+    private GestorDeAmigos gestorAmigos = new GestorDeAmigos();
     private ObservableList<cromo> listaParaTabela = FXCollections.observableArrayList();
     private FilteredList<cromo> listaFiltrada;
 
@@ -237,7 +243,7 @@ public class PrincipalController {
             if (gestor.removerCromo(selecionado.getNumero())) {
                 atualizarTabela();
             } else {
-                mostrarAviso("Não foi possível remover o cromo.");
+                mostrarAviso("Não foi possível remover (o cromo está emprestado ou desaparecido).");
             }
         }
     }
@@ -249,35 +255,27 @@ public class PrincipalController {
             mostrarAviso("Seleciona primeiro um cromo na tabela.");
             return;
         }
+        if (selecionado.isEmprestado() || selecionado.isDesaparecido()) {
+            mostrarAviso("Esse cromo não está disponível para empréstimo.");
+            return;
+        }
 
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setTitle("Emprestar Cromo");
-        dialog.setHeaderText("Emprestar Cromo #" + selecionado.getNumero() + " (" + selecionado.getNome() + ")");
-        dialog.setContentText("Nome do amigo, dias (ex: João, 7):");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("emprestar.fxml"));
+            Parent root = loader.load();
 
-        dialog.showAndWait().ifPresent(entrada -> {
-            try {
-                String[] partes = entrada.split(",");
-                String nomeAmigo = partes[0].trim();
-                int dias = (partes.length > 1) ? Integer.parseInt(partes[1].trim()) : 7;
+            EmprestarController controller = loader.getController();
+            controller.configurar(gestor, gestorAmigos, selecionado, this::atualizarTabela);
 
-                if (dias < 0) {
-                    mostrarAviso("O número de dias não pode ser negativo.");
-                    return;
-                }
-
-                boolean sucesso = gestor.emprestarCromo(selecionado.getNumero(), nomeAmigo, LocalDate.now().plusDays(dias));
-                if (sucesso) {
-                    atualizarTabela();
-                } else {
-                    mostrarAviso("Não foi possível emprestar (já emprestado ou desaparecido).");
-                }
-            } catch (NumberFormatException e) {
-                mostrarAviso("Número de dias inválido! Usa o formato: João, 7");
-            } catch (IllegalArgumentException e) {
-                mostrarAviso(e.getMessage());
-            }
-        });
+            Stage stage = new Stage();
+            stage.setTitle("Emprestar Cromo #" + selecionado.getNumero());
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAviso("Erro ao abrir a janela de empréstimos.");
+        }
     }
 
     @FXML

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="460.0" prefWidth="540.0" style="-fx-background-color: #090D16; -fx-font-family: 'Segoe UI', sans-serif;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="EmprestarController">
+   <top>
+      <VBox spacing="3.0" style="-fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+         </padding>
+         <children>
+            <Label fx:id="lblTituloCromo" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;" text="Emprestar Cromo" />
+            <Label style="-fx-font-size: 12px; -fx-text-fill: #64748B;" text="Seleciona um amigo da lista ou regista um novo contacto" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="12.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+         </padding>
+         <children>
+            <HBox spacing="10.0">
+               <children>
+                  <Button onAction="#onAdicionarAmigo" style="-fx-background-color: #161F33; -fx-text-fill: #E2E8F0; -fx-border-color: #243049; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 14 8 14; -fx-cursor: hand;" text="＋  Adicionar Amigo" />
+                  <Button onAction="#onRemoverAmigo" style="-fx-background-color: #2A131A; -fx-text-fill: #FCA5A5; -fx-border-color: #57232E; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 14 8 14; -fx-cursor: hand;" text="🗑  Remover Amigo" />
+               </children>
+            </HBox>
+            <TableView fx:id="tabelaAmigos" style="-fx-base: #161F33; -fx-control-inner-background: #0D1320; -fx-background-color: #0D1320; -fx-border-color: #1E293B; -fx-table-cell-border-color: #182236; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-selection-bar: #3730A3;" VBox.vgrow="ALWAYS">
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+               <columns>
+                  <TableColumn fx:id="colNomeAmigo" prefWidth="240.0" text="Nome do Amigo" />
+                  <TableColumn fx:id="colContactoAmigo" prefWidth="220.0" text="Contacto" />
+               </columns>
+               <placeholder>
+                  <Label style="-fx-text-fill: #64748B; -fx-font-size: 12.5px;" text="Ainda não tens amigos registados. Clica em '＋ Adicionar Amigo'." />
+               </placeholder>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Prazo (dias):" />
+                  <TextField fx:id="campoDias" prefWidth="65.0" style="-fx-background-color: #0D1320; -fx-text-fill: #F8FAFC; -fx-border-color: #243049; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10;" text="7" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#onCancelar" style="-fx-background-color: #1E293B; -fx-text-fill: #CBD5E1; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 9 14 9 14; -fx-cursor: hand;" text="Cancelar" />
+                  <Button onAction="#onConfirmarEmprestimo" style="-fx-background-color: linear-gradient(to right, #6366F1, #7C3AED); -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 16 9 16; -fx-cursor: hand;" text="⇄  Emprestar Cromo" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
