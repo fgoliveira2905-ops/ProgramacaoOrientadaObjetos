@@ -1,2 +1,0 @@
-C	32	simao	Porto	25/26	2026-12-07	muito usado	false
-C	67	Fernando	porto	2222	2026-12-07	usado	true

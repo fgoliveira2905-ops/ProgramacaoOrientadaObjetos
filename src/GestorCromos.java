@@ -11,7 +11,7 @@ public class GestorCromos implements Serializable {
 
     // Lista com os empréstimos ativos
     private List<Emprestimo> listaEmprestimos;
-
+    
     // Inicializa as listas vazias
     public GestorCromos() {
         this.listaCromos = new ArrayList<>();
